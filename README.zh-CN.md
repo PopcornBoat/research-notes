@@ -18,6 +18,14 @@
 
 调度场景和数字均为教学示例。三条指南也可以分别用来检查其他实验。
 
+## 怎样判断结果是否可靠
+
+| 什么时候 | 指南 | 可以直接用的检查方法 |
+| --- | --- | --- |
+| 采集前 | [R004–R006 设计对照](skills/research-review/references/study.md) | 分开负载变化和条件变化，核对缺失数据，界定研究贡献 |
+| 比较分数前 | [R007–R009 评估系统](skills/research-review/references/evaluation.md) | 核对实际运行配置，选择配对单位，同时统计恢复和新增失败 |
+| 改规则或清理数据前 | [R010–R012 复查记录](skills/research-review/references/audit.md) | 追踪候选在哪一步消失，区分重新计分和行为改变，验证归档能恢复什么 |
+
 ## 交给 Agent 复核
 
 支持 Agent Skills 的工具可以加载 [research-review](skills/research-review/SKILL.md)。把整个 `skills/research-review` 目录放进工具的技能目录，保留其中的 `references`。也可以直接把上面的单篇指南交给助手。
