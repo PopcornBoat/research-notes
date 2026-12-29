@@ -1,28 +1,28 @@
-# R002　调度器推荐的方案真的执行了吗？
+# R002 Did the recommended worker actually run the job?
 
-调度器推荐把任务交给 A，队列可能因为容量不足把任务转交给 B。只记录推荐结果，就无法判断哪些任务实际由 A 处理。
+A scheduler recommends worker A. The queue redirects the job to B because A is at capacity. A log of recommendations alone cannot tell you which worker started the job.
 
-## 从目标指标倒推字段
+## Work backwards from the metric
 
-要计算“推荐 A 后，首次实际在 A 启动的比例”，先约定以一次调度决策为单位。重试和重复回执要能归回原决策。
+Suppose you want the share of recommendations for A that led to a first start on A. Count one scheduling decision per observation. Link retries and duplicate receipts to the original decision.
 
-| 环节 | 建议保留的字段 | 可以回答的问题 |
+| Stage | Fields to retain | Question |
 | --- | --- | --- |
-| 关联 | 运行、任务、决策和尝试 ID | 这几行是否属于同一次决策？ |
-| 推荐 | 首选、候选范围、规则版本 | 当时推荐了谁？ |
-| 分派 | 最终目标、替换或拒绝原因 | 队列是否改变了选择？ |
-| 执行 | 启动事件 ID、执行方、启动时间、终止状态 | 谁先启动？任务最后成功了吗？ |
+| Linkage | Run, job, decision and attempt IDs | Do these events belong to the same decision? |
+| Recommendation | First choice, candidate scope and rule version | Which worker did the scheduler recommend? |
+| Dispatch | Assigned worker and reason for substitution or rejection | Did the queue change the assignment? |
+| Execution | Start event ID, worker, start time and terminal status | Who started first? Did the job eventually succeed? |
 
-试采时挑一条正常记录和一条回退记录，沿 ID 把事件拼回来。异步上报可能乱序，先核对事件时间和重试顺序。缺少启动记录时，区分有明确取消证据和单纯缺少回执。
+During a pilot, reconstruct one ordinary decision and one fallback by ID. Asynchronous events can arrive out of order. Check event time and retry sequence. When a start event is missing, look for evidence of cancellation before classifying the outcome as unknown.
 
-## 用十条虚构记录试算
+## Try ten fictional decisions
 
-十次推荐 A 的决策中，六次确认在 A 首次启动，两次确认在 B 首次启动，两次回执缺失。
+All ten decisions recommended A. Six jobs definitely started on A first, two started on B first and two lack receipts.
 
-- 有明确记录的覆盖率为 8/10。
-- 已知子集里，首次在 A 启动的占 6/8，即 75%。
-- 对全部十次决策，若两条缺失记录可能分别落在任一类，比例的上下界是 60% 和 80%。
+- **Coverage** is 8/10, or 80%.
+- **Among known outcomes**, the first start was on A in 6/8 cases, or 75%.
+- **Across all ten decisions**, the share lies between 60% and 80%. The lower bound assigns neither unknown start to A. The upper bound assigns both to A.
 
-写报告时把覆盖率一起列出。若回执更容易在回退时丢失，已知子集的比例可能偏高。仅凭上述记录还无法比较完成时间。
+Report coverage alongside the rate. If fallback events lose receipts more often, the known subset may overstate how frequently A started first. Comparing completion times still requires timing evidence.
 
-下一步见 [R003　把指标写成准确的结论](writing.md)。
+Continue to [R003 on writing an accurate claim](writing.md).

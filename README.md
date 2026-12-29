@@ -1,23 +1,27 @@
-# Research Notes · 研究手记
+# Research Notes
 
-我把研究中容易忽略的判断写成短指南。每条都从一个具体问题出发，给出下一步怎么查，以及查完之后能说到哪一步。
+English · [简体中文](README.zh-CN.md)
 
-## 从一个问题开始
+I keep short guides to decisions that are easy to overlook in research. Each guide starts with a question, shows how to check it and explains what the evidence supports.
 
-假设你改了任务调度器，发现一批任务跑得更快了。准备把这个结果写进论文前，有三个问题值得分开回答。
+## Follow one claim from experiment to paper
 
-| 什么时候 | 问题 | 可以直接拿走的工具 |
+Imagine you changed a job scheduler and saw one batch finish sooner. Before writing that the new scheduler makes most jobs faster, work through three questions.
+
+| Stage | Question | Practical tool |
 | --- | --- | --- |
-| 设计实验 | [R001　换一批任务，改进还在吗？](skills/research-review/references/experiments.md) | 一段可填写的验证计划 |
-| 采集数据 | [R002　调度器推荐的方案真的执行了吗？](skills/research-review/references/data.md) | 从提议到执行的最小日志表 |
-| 写论文 | [R003　平均更快，是否意味着多数任务更快？](skills/research-review/references/writing.md) | 一个能用四个数复算的反例 |
+| Experiment design | [R001 Will the improvement hold on a fresh workload?](skills/research-review/references/experiments.md) | A fill-in validation plan |
+| Data collection | [R002 Did the recommended worker actually run the job?](skills/research-review/references/data.md) | A minimal decision log and a coverage check |
+| Manuscript writing | [R003 Does a better average mean most jobs ran faster?](skills/research-review/references/writing.md) | A four-job counterexample you can verify by hand |
 
-调度场景和数字均为教学示例。三条指南也可以分别用来检查其他实验。
+The scheduling scenario and all measurements are fictional teaching examples. Each guide also works on its own.
 
-## 交给 Agent 复核
+## Review with an agent
 
-支持 Agent Skills 的工具可以加载 [research-review](skills/research-review/SKILL.md)。把整个 `skills/research-review` 目录放进工具的技能目录，保留其中的 `references`。也可以直接把上面的单篇指南交给助手。
+For tools that support Agent Skills, place the complete [research-review](skills/research-review/SKILL.md) directory from `skills/` in your tool’s skills directory. Keep its `references/` folder alongside `SKILL.md`. You can also give an assistant an individual guide.
 
-例如，给助手一小段去除敏感信息的日志，再提出这个请求。
+Try the following prompt with a short, sanitized log sample.
 
-> 用 $research-review 检查这些日志能否支持“新调度器让大多数任务更快完成”。请指出能算出的指标、缺失的证据，以及下一轮最值得补的字段。
+> Use $research-review to check whether these logs support the claim that the new scheduler makes most jobs faster. Which metrics can we calculate, what evidence is missing, and which fields should we collect next?
+
+The guides and skill are maintained in English. Ask questions in your preferred language.

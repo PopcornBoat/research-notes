@@ -1,14 +1,16 @@
 ---
 name: research-review
-description: Review experiment plans, decision logs and research claims for sample reuse, missing execution evidence and overgeneralization. 用于复核实验设计、日志采集方案和论文中的结果表述。
+description: Review experiment plans, decision logs and manuscript claims for sample reuse, missing execution evidence and overgeneralization. Use for 实验设计、数据采集、日志核对和论文论断复核.
 ---
 
-# 研究复核
+# Research review
 
-先确定要判断的那句话、比较对象和分析单位。沿着这句话回查证据，按任务选读指南。示例数字只用于解释检查方法。
+Identify the claim, comparator and unit of analysis. Trace the claim back to the available evidence. Read only the guides relevant to the task. The example numbers illustrate the checks and must stay separate from the user’s results.
 
-- [R001 实验设计](references/experiments.md) 用于从探索性发现安排独立验证。指出哪些样本已经影响过方案选择，给出下一轮可直接使用的验证计划。
-- [R002 数据采集](references/data.md) 用于核对决策从提出到执行的记录。用现有样本演示一次关联，列明未知状态和有效分母。没有样本时给出试采步骤。
-- [R003 论文写作](references/writing.md) 用于比较均值、胜率和不同时间窗。核对指标方向、配对单位、缺失和样本来源，写出证据可以支持的最强表述。
+- [R001 Experiment design](references/experiments.md) — When moving from discovery to confirmation, identify samples that influenced the design and propose a concrete validation plan.
+- [R002 Data collection](references/data.md) — Trace a proposal through execution. Demonstrate one join from the available records, identify unknown outcomes and state the denominator. If no sample is available, propose a pilot check.
+- [R003 Manuscript writing](references/writing.md) — Compare averages, win rates and observation windows. Check metric direction, pairing units, missingness and sample selection. Write the strongest claim the evidence supports.
 
-优先报告会改变结论的发现。区分已经核实的事实、从材料得出的推断和仍需验证的建议。将每个关键缺口对应到一个具体检查。缺少材料时说明哪些量无法计算，保留已有证据支持的部分。
+Lead with findings that change the conclusion. Separate verified observations, inferences and recommendations. Pair each material gap with a specific check. State what cannot be calculated and retain conclusions that the evidence supports.
+
+Reply in the user’s language unless they request another language. Keep field names, identifiers and code intact.

@@ -1,18 +1,18 @@
-# R001　换一批任务，改进还在吗？
+# R001 Will the improvement hold on a fresh workload?
 
-看到一个特别慢的任务后，你为它调整了调度规则。重放这个任务时，完成时间明显缩短。这个结果足以说明改动值得继续查。要判断对其他任务有没有用，还需要一批没参与调参的任务。
+One unusually slow job led you to change a scheduling rule. The job now finishes much sooner in a replay. That result gives you a reason to investigate. To learn whether other jobs benefit, test the change on workloads that played no part in tuning it.
 
-## 先划分样本，再定判断标准
+## Set the split and the decision criteria
 
-1. 标出影响过设计的样本。看过结果才决定采用哪条规则，即使没有用这些数据训练模型，这批样本也参与了方案选择。
-2. 按将来要推广的对象划分数据。要推广到新工作负载，就按工作负载分组。同一批任务切成两段，可能仍共享队列状态和缓存。
-3. 明确比较单位。若调度改动会影响排在后面的任务，优先让两种方案分别重放整批相同的输入，按批次配对。记录到达顺序、初始状态和资源预算。
-4. 在看确认结果前定下主指标和不能接受的退化。例如，关注平均完成时间时，也可以事先约定尾部延迟的上限。
+1. **Identify the discovery sample.** Include every example that influenced the rule. Looking at an outcome to choose a rule counts as selection, even if you never trained a model on that example.
+2. **Split at the level of the claim.** If you want to generalize to new workloads, group by workload. Two slices of the same batch may share queue state and cached data.
+3. **Choose the comparison unit.** A scheduling decision can affect later jobs. In that case, replay the same complete batch under both policies and pair results by batch. Record arrival order, initial state and resource budget.
+4. **Define success before inspecting confirmation results.** Choose the primary metric and decide which regressions would rule out the change. For example, a team targeting mean completion time might set a limit on tail latency.
 
-## 可填写的验证计划
+## Validation plan
 
-> 我在【发现样本】中观察到【现象】。我将冻结【方案版本】，在【独立样本】上与【基线】按【单位】配对。主指标为【指标与方向】。若【未达到的改善幅度或不可接受的副作用】，我将缩小或放弃【主张】。
+> I observed [finding] in [discovery sample]. I will freeze [version] and compare it with [baseline] on [independent sample], pairing by [unit]. My primary metric is [measure and direction]. If [insufficient improvement or unacceptable regression] occurs, I will narrow or withdraw [claim].
 
-如果看过结果后又调整了规则，保留这轮结果并说明它如何影响了新方案。下一次确认应使用尚未参与选择的材料。只有旧样本可用时，可以先报告探索性结果。
+If the confirmation results inspire another change, document how they influenced it and reserve fresh material for the next confirmation. When only old samples are available, report the analysis as exploratory.
 
-下一步见 [R002　检查改动有没有真正执行](data.md)。
+Continue to [R002 on tracing execution](data.md).
