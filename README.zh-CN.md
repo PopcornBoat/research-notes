@@ -26,9 +26,15 @@
 | 比较分数前 | [R007–R009 评估系统](skills/research-review/references/evaluation.md) | 核对实际运行配置，选择配对单位，同时统计恢复和新增失败 |
 | 改规则或清理数据前 | [R010–R012 复查记录](skills/research-review/references/audit.md) | 追踪候选在哪一步消失，区分重新计分和行为改变，验证归档能恢复什么 |
 
-## 交给 Agent 复核
+## 从实验结果写到论文正文
 
-支持 Agent Skills 的工具可以加载 [research-review](skills/research-review/SKILL.md)。把整个 `skills/research-review` 目录放进工具的技能目录，保留其中的 `references`。也可以直接把上面的单篇指南交给助手。
+[empirical-paper-writing](skills/empirical-paper-writing/SKILL.md) 用于英文论文撰写和修改，涵盖[文风、动词和句式](skills/empirical-paper-writing/references/voice.md)、[章节组织与证据链](skills/empirical-paper-writing/references/argument.md)，并提供[从表格写到结果与讨论的完整示例](skills/empirical-paper-writing/references/example.md)。
+
+> 请用 $empirical-paper-writing 对照表格修改这段英文结果。保留证据支持的最强结论，写明例外，把未经检验的解释移到讨论部分。用中文说明影响结论的改动。
+
+## 使用两个 Skill
+
+把 [skills/](skills/) 下需要的目录完整复制到工具的技能目录，保留各自的 `references/` 和 `SKILL.md`。用 [research-review](skills/research-review/SKILL.md) 复核研究设计和数据，用 [empirical-paper-writing](skills/empirical-paper-writing/SKILL.md) 撰写论文。两者可以单独使用。
 
 例如，给助手一小段去除敏感信息的日志，再提出这个请求。
 

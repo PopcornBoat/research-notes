@@ -24,9 +24,15 @@ The scheduling scenario and all measurements are fictional teaching examples. Ea
 | Before comparing scores | [R007–R009 Evaluate the systems](skills/research-review/references/evaluation.md) | A configuration check, a choice of pairing unit and a table of recovered and new failures |
 | Before changing a rule or retiring a run | [R010–R012 Audit the record](skills/research-review/references/audit.md) | A way to find missing options, interpret a scoring change and test archive recovery |
 
-## Review with an agent
+## Write a paper from the results
 
-For tools that support Agent Skills, place the complete [research-review](skills/research-review/SKILL.md) directory from `skills/` in your tool’s skills directory. Keep its `references/` folder alongside `SKILL.md`. You can also give an assistant an individual guide.
+The [empirical-paper-writing skill](skills/empirical-paper-writing/SKILL.md) helps turn an experimental comparison into English manuscript prose. It covers [voice, verbs and sentence patterns](skills/empirical-paper-writing/references/voice.md), [section structure and evidence](skills/empirical-paper-writing/references/argument.md) and [a worked revision from table to discussion](skills/empirical-paper-writing/references/example.md).
+
+> Use $empirical-paper-writing to revise the results paragraph against this table. Keep the strongest supported claim, name the exception and move any untested explanation into the discussion.
+
+## Use either skill with an agent
+
+For tools that support Agent Skills, copy the desired directory from [skills/](skills/) into your tool’s skills directory. Keep each `references/` folder alongside its `SKILL.md`. Use [research-review](skills/research-review/SKILL.md) to check the experiment and [empirical-paper-writing](skills/empirical-paper-writing/SKILL.md) to write up the evidence. Both work independently.
 
 Try the following prompt with a short, sanitized log sample.
 
